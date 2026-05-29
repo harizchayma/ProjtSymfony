@@ -1,0 +1,112 @@
+{# Ce fichier est chargé via AJAX dans le content-area #}
+<div class="ajax-container">
+    <style>
+     .table thead th {
+        background-color: #f8f9fa;
+        color: #d63384;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        padding: 15px;
+        border: none;
+    }
+    nav.navbar, header { 
+    display: none !important; 
+}
+
+
+    .table tbody td {
+        padding: 18px 15px;
+        border-bottom: 1px solid #f2f2f2;
+    }
+        .admin-card-table {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 25px;
+            margin-top: 20px;
+        }
+        .badge-price {
+            background-color: #fff0f6;
+            color: #d63384;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+        .status-badge {
+            border-radius: 20px;
+            font-size: 0.75rem;
+            padding: 6px 15px;
+            font-weight: 600;
+        }
+    </style>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold" style="color: #333;">
+                <i class="fas fa-shopping-bag me-2" style="color: #d63384;"></i> Suivi des Commandes
+            </h2>
+            <p class="text-muted small">Il y a <strong>{{ commandes|length }}</strong> commandes enregistrées.</p>
+        </div>
+    </div>
+
+    <div class="admin-card-table">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr class="text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px; color: #d63384; background-color: #f8f9fa;">
+                        <th class="border-0 p-3">Référence</th>
+                        <th class="border-0 p-3">Client</th>
+                        <th class="border-0 p-3">Date</th>
+                        <th class="border-0 p-3">Total</th>
+                        <th class="border-0 p-3">Statut</th>
+                        <th class="border-0 p-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for commande in commandes %}
+                        <tr>
+                            <td class="p-3 fw-bold">#CMD-{{ commande.id }}</td>
+                            <td class="p-3">
+    <div class="d-flex flex-column">
+        {# Affichage du Nom et Prénom selon l'ID du client lié #}
+        <span class="fw-bold text-dark">
+            {% if commande.client %}
+                {{ commande.client.nom|upper }} {{ commande.client.prenom }}
+            {% else %}
+                Client Inconnu
+            {% endif %}
+        </span>
+       
+    </div>
+</td>
+                            <td class="p-3 text-muted">
+                                <i class="far fa-calendar-alt me-1"></i> {{ commande.datetime|date('d/m/Y H:i') }}
+                            </td>
+                            <td class="p-3">
+                                <span class="badge-price">{{ commande.total }} DT</span>
+                            </td>
+                            <td class="p-3">
+                                <span class="badge bg-success-subtle text-success status-badge">
+                                    <i class="fas fa-check-circle me-1"></i> Payée
+                                </span>
+                            </td>
+                            <td class="p-3 text-center">
+                                <a href="#" class="btn-action btn-edit" title="Détails" style="background: #f3e5f5; color: #9c27b0; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px;">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fas fa-ghost fa-3x mb-3 d-block"></i>
+                                Aucune commande trouvée.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

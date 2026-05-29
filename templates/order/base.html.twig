@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="ajax-container">
+    <style>
+        .status-badge { padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .badge-price { background: #fff0f6; color: #d63384; font-weight: bold; padding: 5px 12px; border-radius: 8px; }
+        .btn-action { width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; transition: 0.3s; margin: 0 2px; text-decoration: none;}
+        .btn-view { background: #e8f5e9; color: #2e7d32; }
+        .btn-edit { background: #e3f2fd; color: #0d6efd; }
+    </style>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="fas fa-shopping-bag me-2" style="color: #d63384;"></i> Commandes</h2>
+        <span class="badge bg-secondary">{{ commandes|length }} commandes</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>N°</th>
+                    <th>Client</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Statut</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for commande in commandes %}
+                <tr>
+                    <td class="fw-bold">#CMD-{{ commande.id }}</td>
+                    <td>
+                        {# On vérifie si l'objet client existe pour éviter les erreurs #}
+                        {{ commande.client ? commande.client.nom : 'Client inconnu' }}<br>
+                        <small class="text-muted">{{ commande.client ? commande.client.email : '' }}</small>
+                    </td>
+                    <td>{{ commande.createdAt|date('d/m/Y H:i') }}</td>
+                    <td><span class="badge-price">{{ commande.total }} DT</span></td>
+                    <td>
+                        {% if commande.statut == 'Livré' %}
+                            <span class="status-badge bg-success-subtle text-success">Livrée</span>
+                        {% elseif commande.statut == 'En cours' %}
+                            <span class="status-badge bg-warning-subtle text-warning">En cours</span>
+                        {% else %}
+                            <span class="status-badge bg-info-subtle text-info">{{ commande.statut }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ path('app_commande_show', {id: commande.id}) }}" class="btn-action btn-view" title="Voir"><i class="fas fa-eye"></i></a>
+                        <a href="{{ path('app_commande_edit', {id: commande.id}) }}" class="btn-action btn-edit" title="Modifier"><i class="fas fa-pen"></i></a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">Aucune commande enregistrée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

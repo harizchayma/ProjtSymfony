@@ -1,0 +1,24 @@
+{{ form_start(form) }}
+    <div class="row g-3">
+        <div class="col-md-8">
+            <div class="form-group mb-3">
+                <label class="form-label fw-bold small">Nom du produit</label>
+                {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'style': 'border-radius: 10px; padding: 12px;', 'placeholder': 'Ex: Robe Papillon'}}) }}
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group mb-3">
+                <label class="form-label fw-bold small">Prix (DT)</label>
+                {{ form_widget(form.prix, {'attr': {'class': 'form-control', 'style': 'border-radius: 10px; padding: 12px;'}}) }}
+            </div>
+        </div>
+        
+        {# Si vous avez une description ou une image, ajoutez-les ici de la même manière #}
+        
+        <div class="col-12 mt-4">
+            <button class="btn w-100 text-white" style="background: linear-gradient(45deg, #d63384, #e83e8c); border-radius: 12px; padding: 12px; font-weight: bold; border: none;">
+                <i class="fa-solid fa-check me-2"></i>{{ button_label|default('Enregistrer le produit') }}
+            </button>
+        </div>
+    </div>
+{{ form_end(form) }}

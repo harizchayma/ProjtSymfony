@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Client{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0" style="border-radius: 15px;">
+                <div class="card-header bg-white border-0 pt-4">
+                    <h1 class="h3 fw-bold text-center" style="color: #d63384;">
+                        <i class="fa-solid fa-user-plus me-2"></i>Inscrire un nouveau client
+                    </h1>
+                </div>
+                <div class="card-body p-4">
+                    {{ include('client/_form.html.twig') }}
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <a href="{{ path('app_client_index') }}" class="btn btn-link text-muted text-decoration-none">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Retour à la liste
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

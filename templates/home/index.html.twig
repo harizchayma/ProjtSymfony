@@ -1,0 +1,143 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Butterfly Boutique Elégance{% endblock %}
+
+{% block body %}
+<style>
+    .hero-section {
+        /* Marge 0 en haut, auto sur les côtés pour centrer à 90% */
+        margin: 0 auto 40px auto !important;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        background-size: cover;
+        background-position: center;
+        height: 400px;
+        width: 90%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        border-radius: 0 0 50px 50px;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .search-bar {
+        width: 60%;
+        border-radius: 50px;
+        padding: 15px 30px;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+        outline: none;
+    }
+
+    .category-pill {
+        border-radius: 50px;
+        background: rgba(255,255,255,0.9);
+        color: #1c1b1b;
+        padding: 8px 25px;
+        margin: 5px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .category-pill:hover, .category-pill.active {
+        background: #d63384;
+        color: white;
+    }
+
+    .product-card {
+        border: none;
+        border-radius: 20px;
+        transition: all 0.4s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+
+    .price-text {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #d63384;
+    }
+
+    .btn-action-buy {
+        background-color: #1c1b1b;
+        color: white;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+</style>
+
+<header class="hero-section mb-5">
+    <h1 class="display-3 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Butterfly Boutique Elégance</h1>
+    
+    <div class="w-100 text-center mb-4">
+        <form action="{{ path('app_home') }}" method="get">
+            <input type="text" name="search" class="search-bar shadow-sm" 
+                   placeholder="Rechercher un produit..." 
+                   value="{{ app.request.query.get('search') }}">
+        </form>
+    </div>
+
+    <div class="container text-center">
+        {% set currentCat = app.request.query.get('category') %}
+        <a href="{{ path('app_home') }}" class="category-pill shadow-sm {{ currentCat is empty ? 'active' : '' }}">Tout voir</a>
+        <a href="{{ path('app_home', {'category': 'Femme'}) }}" class="category-pill shadow-sm {{ currentCat == 'Femme' ? 'active' : '' }}">Femme</a>
+        <a href="{{ path('app_home', {'category': 'Homme'}) }}" class="category-pill shadow-sm {{ currentCat == 'Homme' ? 'active' : '' }}">Homme</a>
+    </div>
+</header>
+
+<div class="container mb-5">
+    <h2 class="fw-bold mb-4" style="font-family: 'Playfair Display', serif;">
+        {% if app.request.query.get('search') %}
+            Résultats pour "{{ app.request.query.get('search') }}"
+        {% elseif currentCat %}
+            Collection {{ currentCat }}
+        {% else %}
+            Nos Incontournables
+        {% endif %}
+    </h2>
+    
+    <div class="row g-4">
+    {% for product in products %}
+        <div class="col-md-4 col-lg-3">
+            <div class="card h-100 product-card shadow-sm">
+                <a href="{{ path('app_product_show', {'id': product.id}) }}">
+                    <img src="{{ product.image }}" class="card-img-top" alt="{{ product.nom }}" style="height: 300px; object-fit: cover; border-radius: 20px 20px 0 0;">
+                </a>
+                <div class="card-body d-flex flex-column p-3">
+                    <h5 class="product-title text-uppercase mb-1" style="font-size:0.95rem; font-weight:bold;">{{ product.nom }}</h5>
+                    
+                    {# Petit indicateur de stock pour rassurer le client #}
+                    <p class="text-success small mb-2" style="font-size: 0.8rem;">
+                        <i class="fa-solid fa-check"></i> En stock ({{ product.stock }})
+                    </p>
+
+                    <p class="text-muted small mb-3">{{ product.description|slice(0, 45) }}...</p>
+                    <div class="mt-auto d-flex align-items-center justify-content-between">
+                        <div class="price-text">{{ product.prix }} <small>DT</small></div>
+                        <a href="{{ path('cart_add', {'id': product.id}) }}" class="btn-action-buy shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted">Aucun produit disponible pour le moment.</p>
+        </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

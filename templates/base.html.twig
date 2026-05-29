@@ -1,24 +1,105 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Butterfly Boutique Elégance{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #d63384;
+            --dark-color: #1a1a1a;
+            --light-gray: #f8f9fa;
+        }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark-color); margin: 0; padding: 0; }
+        h1, h2, h3, .navbar-brand { font-family: 'Playfair Display', serif; }
+        
+        .navbar { 
+            padding: 0.8rem 0; 
+            box-shadow: 0 1px 15px rgba(0,0,0,0.05);
+            background-color: #fff !important;
+        }
+        .navbar-brand img { height: 80px; }
+        .nav-link { font-weight: 400; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; color: var(--dark-color) !important; }
+        
+        .btn-auth {
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 20px;
+            padding: 8px 25px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-auth:hover {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+        }
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        .badge-cart {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.65rem;
+            min-width: 18px;
+            height: 18px;
+            border: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ path('app_home') }}">
+                <img src="{{ asset('images/ch.png') }}" alt="Logo">
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Boutique</a></li>
+                    <li class="nav-item">
+                        <a href="{{ path('cart_index') }}" class="nav-link position-relative">
+                            <i class="fa-solid fa-bag-shopping fs-5"></i>
+                            {% if app.session.get('panier')|length > 0 %}
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill badge-cart">
+                                    {{ app.session.get('panier')|length }}
+                                </span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        {% if app.user %}
+                            <a class="btn btn-auth" href="{{ path('app_logout') }}">DÉCONNEXION</a>
+                        {% else %}
+                            <a class="btn btn-auth" href="{{ path('app_login') }}">CONNEXION</a>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
+    <main>
+        <div class="container">
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
         {% block body %}{% endblock %}
-    </body>
+    </main>
+
+    <footer class="py-5 mt-5 border-top bg-light text-center">
+        <p class="text-muted small">© {{ "now"|date("Y") }} Butterfly Boutique.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>

@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Butterfly Boutique{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0" style="border-radius: 10px;">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fa-solid fa-circle-user fa-3x mb-3" style="color: #d63384;"></i>
+                        <h1 class="h4" style="font-family: 'Playfair Display', serif;">Espace Boutique</h1>
+        
+                    </div>
+
+                    <form method="post">
+                        {% if error %}
+                            <div class="alert alert-danger border-0 small">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                        {% endif %}
+
+                        <div class="mb-2">
+                            <label for="inputEmail" class="form-label small text-uppercase fw-bold text-muted">Email professionnel ou client</label>
+                            <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control bg-light border-0" autocomplete="email" required autofocus style="height: 40px; border-radius: 10px;">
+                        </div>
+
+                        <div class="mb-2">
+                            <label for="inputPassword" class="form-label small text-uppercase fw-bold text-muted">Mot de passe</label>
+                            <input type="password" name="password" id="inputPassword" class="form-control bg-light border-0" autocomplete="current-password" required style="height:40px; border-radius: 10px;">
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        <button class="btn w-100 py-2 text-white shadow-sm" type="submit" style="background-color: #d63384; border-radius: 10px; font-weight: bold; letter-spacing: 1px;">
+                            SE CONNECTER
+                        </button>
+                    </form>
+
+                    {# Cette section ne s'affiche que pour les clients potentiels #}
+                    <div class="text-center mt-4">
+                        <hr class="text-muted">
+                        <p class="text-muted small">Pas encore de compte ?</p>
+                      <a href="{{ path('app_client_new') }}">CRÉER UN COMPTE CLIENT</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-3">
+                <a href="{{ path('app_home') }}" class="text-muted small text-decoration-none">
+                    <i class="fa-solid fa-arrow-left"></i> Retour à la boutique
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

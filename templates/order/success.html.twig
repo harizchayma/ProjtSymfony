@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande réussie{% endblock %}
+
+{% block body %}
+<div class="container mt-5 text-center">
+    <div class="card shadow-sm p-5" style="border-radius: 20px;">
+        <i class="fa-solid fa-circle-check fa-5x text-success mb-4"></i>
+        <h1 style="color: #d63384; font-family: 'Playfair Display', serif;">Merci pour votre commande !</h1>
+        <p class="lead">Votre commande a été validée avec succès. Le stock des produits a été mis à jour.</p>
+        <hr>
+        <div class="mt-4">
+            <a href="{{ path('app_home') }}" class="btn btn-outline-secondary px-4">Retour à l'accueil</a>
+            <a href="{{ path('product_index') }}" class="btn btn-primary px-4" style="background-color: #d63384; border: none;">Continuer mes achats</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

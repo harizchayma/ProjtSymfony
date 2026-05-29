@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande confirmée{% endblock %}
+
+{% block body %}
+<div class="container mt-5 text-center">
+    <div class="card shadow p-5 border-0" style="border-radius: 20px;">
+        <i class="fa-solid fa-circle-check fa-5x text-success mb-4"></i>
+        <h1 class="display-4 fw-bold">Merci pour votre commande !</h1>
+        <p class="lead text-muted">Votre réservation a été enregistrée avec succès. Notre équipe va la traiter dans les plus brefs délais.</p>
+        <hr class="my-4">
+        <a href="{{ path('app_home') }}" class="btn btn-dark btn-lg px-5" style="border-radius: 10px;">Retour à la boutique</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.nom }}{% endblock %}
+
+{% block stylesheets %}
+<style>
+    /* 1. SUPPRESSION TOTALE DE LA BARRE DE DÉFILEMENT */
+    /* Cible HTML et BODY pour neutraliser le trait gris de l'image_799bb0.jpg */
+    html, body {
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE et Edge */
+        overflow-y: overlay; /* Empêche le décalage de mise en page */
+    }
+
+    /* Pour Chrome, Safari et Edge (Webkit) */
+    html::-webkit-scrollbar, 
+    body::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    /* 2. STYLES PERSONNALISÉS POUR LE DESIGN */
+    .product-title {
+        font-family: 'Playfair Display', serif; 
+        color: #2d2d2d;
+    }
+    
+    .price-tag {
+        color: #e0007f; 
+        font-size: 1rem; 
+        font-weight: 500;
+    }
+
+    .breadcrumb-item a {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .breadcrumb-item a:hover {
+        color: #e0007f;
+    }
+
+    .btn-add-cart {
+        background-color: #1a1a1a;
+        border: none;
+        transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-add-cart:hover {
+        background-color: #333;
+        transform: translateY(-1px);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center align-items-center">
+        
+        {# Colonne Image #}
+        <div class="col-md-5 mb-4">
+            <img src="{{ product.image }}" 
+                 class="img-fluid rounded-4 shadow-sm" 
+                 alt="{{ product.nom }}" 
+                 style="width: 100%; max-height: 500px; object-fit: cover;">
+        </div>
+
+        {# Colonne Informations #}
+        <div class="col-md-5 ps-md-5">
+            {# Fil d'Ariane #}
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item">
+                        <a href="{{ path('app_home') }}">Boutique</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ product.nom }}</li>
+                </ol>
+            </nav>
+
+            {# Titre et Prix #}
+            <h1 class="fw-bold mb-2 product-title" style="font-size: 1.8rem;">{{ product.nom }}</h1>
+            
+            <div class="price-tag mb-4">
+                {{ product.prix }} <span style="font-size: 1rem; font-weight: normal;">DT</span>
+            </div>
+
+            <hr class="my-4" style="opacity: 0.1;">
+
+            {# Description #}
+            <div class="description-section">
+                <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.75rem; letter-spacing: 1.5px; color: #888;">
+                    Description
+                </h6>
+                <p class="text-muted small lh-lg">
+                    {{ product.description }}
+                </p>
+            </div>
+
+            {# Actions #}
+            <div class="mt-5">
+                <button class="btn btn-dark btn-add-cart rounded-pill px-4 py-2 w-100 mb-3 shadow-sm">
+                    <i class="fa-solid fa-cart-plus me-2" style="font-size: 0.85rem;"></i> 
+                    <span style="font-weight: 500;">Ajouter au panier</span>
+                </button>
+                
+                <div class="text-center">
+                    <a href="{{ path('app_home') }}" class="btn btn-link btn-sm text-muted text-decoration-none">
+                        <i class="fa-solid fa-arrow-left-long me-2"></i> Retour à la boutique
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Produit - Butterfly Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm border-0" style="border-radius: 20px;">
+                <div class="card-header bg-white border-0 pt-4 text-center">
+                    <h2 class="fw-bold" style="color: #d63384;">
+                        <i class="fa-solid fa-box-open me-2"></i>Ajouter un nouveau produit
+                    </h2>
+                    <p class="text-muted">Remplissez les informations pour enrichir votre catalogue</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    {# Inclusion du sous-formulaire standard de Symfony #}
+                    {{ include('product/_form.html.twig') }}
+                    
+                    <hr class="my-4" style="opacity: 0.1;">
+                    
+                    <div class="text-center">
+                        {# Bouton d'annulation synchronisé avec le script AJAX pour un retour fluide #}
+                        <a data-url="{{ path('product_index') }}" class="btn btn-link text-muted text-decoration-none" style="cursor: pointer;">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Annuler et retourner à la liste
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

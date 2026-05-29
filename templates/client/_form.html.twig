@@ -1,0 +1,15 @@
+{{ form_start(form) }}
+    <div class="row">
+        <div class="col-md-6">{{ form_row(form.nom) }}</div>
+        <div class="col-md-6">{{ form_row(form.prenom) }}</div>
+    </div>
+    {{ form_row(form.email) }}
+    {{ form_row(form.password) }}
+    {{ form_row(form.telephone) }}
+    {{ form_row(form.adresse) }}
+    {{ form_row(form.ville) }}
+
+    <button class="btn btn-lg text-white w-100 mt-3" style="background-color: #d63384;">
+        {{ button_label|default('Enregistrer le client') }}
+    </button>
+{{ form_end(form) }}

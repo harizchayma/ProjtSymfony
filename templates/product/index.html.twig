@@ -1,0 +1,143 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Produits - Admin{% endblock %}
+
+{% block body %}
+<style>
+    .admin-card-table {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        padding: 25px;
+        margin-top: 20px;
+    }
+    nav.navbar, header { 
+        display: none !important; 
+    }
+    .admin-wrapper {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    .table thead th {
+        background-color: #f8f9fa;
+        color: #d63384;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        border-top: none;
+        padding: 15px;
+    }
+    .table tbody td {
+        vertical-align: middle;
+        padding: 15px;
+        color: #495057;
+    }
+    .product-img-mini {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+        object-fit: cover;
+        background-color: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .badge-price {
+        background-color: #fff0f6;
+        color: #d63384;
+        font-weight: bold;
+        padding: 5px 12px;
+        border-radius: 8px;
+    }
+    .btn-action {
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        margin: 0 2px;
+        transition: 0.3s;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .btn-edit { background: #e3f2fd; color: #0d6efd; border: none; }
+    .btn-delete { background: #ffebee; color: #dc3545; border: none; }
+    .btn-edit:hover { background: #0d6efd; color: white; }
+    .btn-delete:hover { background: #dc3545; color: white; }
+    .add-product-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="add-product-container">
+        <div>
+            <h2 class="fw-bold" style="color: #333;">  
+                <i class="fas fa-box-open me-2" style="color: #d63384;"></i> Gestion Produits
+            </h2>
+            <p class="text-muted small">Vous avez actuellement <strong>{{ products|length }}</strong> produits en ligne.</p>
+        </div>
+        
+        {# CORRECTION ICI : data-url cible la création d'un NOUVEAU produit (sans ID) #}
+        <a data-url="{{ path('app_product_new') }}" class="btn text-white" style="background-color: #d63384; border-radius: 10px; font-weight: 600; cursor: pointer;">
+            <i class="fas fa-plus me-2"></i> Ajouter un produit
+        </a>
+    </div>
+
+    <div class="admin-card-table">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Aperçu</th>
+                        <th>Nom du produit</th>
+                        <th>Prix</th>
+                        <th>Statut</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td>
+                                <div class="product-img-mini">
+                                    <i class="fas fa-image text-muted"></i>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="fw-bold">{{ product.nom }}</span><br>
+                                <small class="text-muted">Réf: #00{{ product.id }}</small>
+                            </td>
+                            <td>
+                                <span class="badge-price">{{ product.prix }} DT</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-success-subtle text-success px-3 py-2" style="border-radius: 20px; font-size: 0.7rem;">En Stock</span>
+                            </td>
+                            <td class="text-center">
+                                {# L'ÉDITION cible un produit spécifique via son ID réel en BDD #}
+                                <a data-url="{{ path('app_product_edit', {'id': product.id}) }}" class="btn-action btn-edit" title="Modifier">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <button class="btn-action btn-delete" title="Supprimer">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                Aucun produit trouvé dans la base.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

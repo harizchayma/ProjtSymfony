@@ -1,0 +1,258 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Butterfly Admin - Dashboard{% endblock %}
+
+{% block body %}
+<style>
+    /* Structure globale */
+    .admin-wrapper { display: flex; min-height: 100vh; background-color: #f8f9fa; }
+    
+    /* Masquer les éléments hérités du front-end */
+    nav.navbar, header, footer { display: none !important; }
+
+    /* Sidebar fixe */
+    .admin-sidebar { 
+        width: 280px; background: #ffffff; border-right: 1px solid #eee;
+        position: fixed; height: 100vh; padding: 20px 0; z-index: 1000;
+    }
+
+    /* Style du bouton déconnexion */
+    .logout-btn {
+        background: #dc3545 !important;
+        color: white !important;
+        border-radius: 12px;
+        font-weight: 600;
+        margin-top: 20px;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    .logout-btn:hover {
+        background: #bb2d3b !important;
+        transform: scale(0.98);
+        box-shadow: 0 4px 10px rgba(220,53,69,0.3);
+    }
+
+    .admin-sidebar .nav-link { 
+        color: #6c757d; padding: 12px 20px; border-radius: 12px; 
+        transition: all 0.3s; display: flex; align-items: center; text-decoration: none;
+        cursor: pointer; font-weight: 500;
+    }
+    
+    .admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active { 
+        color: white !important; background: linear-gradient(45deg, #d63384, #e83e8c); 
+        box-shadow: 0 4px 15px rgba(214, 51, 132, 0.2);
+    }
+
+    /* Zone principale */
+    .admin-main-content { flex: 1; margin-left: 280px; padding: 40px; }
+    #content-area { 
+        background: white; padding: 30px; border-radius: 20px; 
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05); min-height: 80vh;
+        transition: opacity 0.3s ease;
+    }
+
+    .stat-card { border: none; border-radius: 15px; transition: transform 0.3s; }
+    .stat-card:hover { transform: translateY(-5px); }
+   
+    .loading-overlay { 
+        display: none; position: fixed; top: 50%; left: calc(50% + 140px); 
+        transform: translate(-50%, -50%); z-index: 2000; 
+    }
+</style>
+
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <nav class="admin-sidebar shadow-sm">
+        <div class="text-center mb-4">
+            <h4 style="color: #d63384; font-weight: 800;"><i class="fas fa-leaf"></i> Butterfly Admin</h4>
+            <hr class="mx-3" style="opacity: 0.1;">
+        </div>
+        
+        <ul class="nav flex-column px-3">
+            <li class="nav-item mb-2">
+                <a class="nav-link active" data-url="{{ path('app_admin') }}">
+                    <i class="fas fa-chart-line me-3"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link" data-url="{{ path('product_index') }}">
+                    <i class="fas fa-box-open me-3"></i> Produits
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link" data-url="{{ path('app_admin_commandes_index') }}">
+                    <i class="fas fa-shopping-bag me-3"></i> Commandes
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link" data-url="{{ path('app_client_index') }}">
+                    <i class="fas fa-user-friends me-3"></i> Clients
+                </a>
+            </li>
+            
+            {# CORRECTION ICI : Ajout de la classe no-ajax et route de déconnexion #}
+            <li class="nav-item mt-auto">
+                {% if app.user %}
+                    <a class="nav-link logout-btn no-ajax" href="{{ path('app_logout') }}">
+                        <i class="fas fa-sign-out-alt me-3"></i> DÉCONNEXION
+                    </a>
+                {% endif %}
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main -->
+    <main class="admin-main-content">
+        <div id="loader" class="loading-overlay">
+            <div class="spinner-border text-danger" style="width: 3rem; height: 3rem;" role="status"></div>
+        </div>
+        
+        <div id="content-area">
+            <h2 class="mb-4">Tableau de bord</h2>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm p-4 text-white" style="background: #d63384;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-uppercase fw-bold">Produits</small>
+                                <h2 class="fw-bold mb-0">{{ totalProduits }}</h2>
+                            </div>
+                            <i class="fas fa-box fa-2x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm p-4 text-white" style="background: #333;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-uppercase fw-bold">Clients</small>
+                                <h2 class="fw-bold mb-0">{{ totalClients }}</h2>
+                            </div>
+                            <i class="fas fa-users fa-2x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm p-4 text-white" style="background: #0dcaf0;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-uppercase fw-bold">Commandes</small>
+                                <h2 class="fw-bold mb-0">{{ totalCommandes }}</h2>
+                            </div>
+                            <i class="fas fa-shopping-cart fa-2x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="mb-4 text-muted">Évolution des ventes</h5>
+                <canvas id="myChart" height="100"></canvas>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    let myChart;
+
+    function renderChart() {
+        const ctx = document.getElementById('myChart');
+        if (!ctx) return;
+        if (myChart) myChart.destroy();
+
+        myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ stats is defined ? stats.labels|json_encode|raw : '[]' }},
+                datasets: [{
+                    label: 'Ventes (dt)',
+                    data: {{ stats is defined ? stats.data|json_encode|raw : '[]' }},
+                    borderColor: '#d63384',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    fill: true,
+                    backgroundColor: 'rgba(214, 51, 132, 0.1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+
+    function loadAdminPage(url, pushState = true) {
+        const contentArea = document.getElementById('content-area');
+        const loader = document.getElementById('loader');
+
+        loader.style.display = 'block';
+        contentArea.style.opacity = '0.3';
+
+        fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(r => r.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newContent = doc.querySelector('#content-area') || doc.body;
+                
+                contentArea.innerHTML = newContent.innerHTML;
+
+                if (pushState) history.pushState({url: url}, doc.title, url);
+
+                document.querySelectorAll('.nav-link').forEach(l => {
+                    const dataUrl = l.getAttribute('data-url');
+                    l.classList.toggle('active', dataUrl === url || (url.includes(dataUrl) && dataUrl !== '/admin'));
+                });
+
+                if(url.endsWith('/admin') || url.includes('dashboard')) {
+                    setTimeout(renderChart, 100); 
+                }
+
+                newContent.querySelectorAll("script").forEach(oldScript => {
+                    const newScript = document.createElement("script");
+                    Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                    newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+                    oldScript.parentNode.replaceChild(newScript, oldScript);
+                });
+
+                contentArea.style.opacity = '1';
+                loader.style.display = 'none';
+                window.scrollTo(0, 0);
+            })
+            .catch(err => {
+                console.error('Erreur AJAX:', err);
+                loader.style.display = 'none';
+                contentArea.style.opacity = '1';
+            });
+    }
+
+    // Gestionnaire de clics
+    document.addEventListener('click', function(e) {
+        // CORRECTION : On vérifie si l'élément ou son parent a la classe 'no-ajax'
+        const link = e.target.closest('a');
+        if (!link) return;
+
+        // Si le lien a la classe 'no-ajax', on laisse le navigateur gérer le clic normalement
+        if (link.classList.contains('no-ajax')) {
+            return; 
+        }
+
+        const url = link.getAttribute('data-url') || link.getAttribute('href');
+        
+        if (url && url !== '#' && !url.startsWith('http') && !link.hasAttribute('onclick') && !url.includes('delete')) {
+            e.preventDefault();
+            loadAdminPage(url);
+        }
+    });
+
+    window.addEventListener('popstate', function(e) {
+        if (e.state && e.state.url) loadAdminPage(e.state.url, false);
+    });
+
+    document.addEventListener('DOMContentLoaded', renderChart);
+</script>
+{% endblock %}
